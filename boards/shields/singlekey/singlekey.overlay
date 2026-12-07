@@ -1,0 +1,24 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    chosen {
+	zmk,kscan = &kscan0;
+        zephyr,console = &uart0;
+    };
+
+    kscan0: kscan {
+	compatible = "zmk,kscan-gpio-direct";
+	label = "GPIO Keyboard Matrix";
+	wakeup-source;
+    input-gpios = <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+};
+
+    leds {
+        compatible = "gpio-leds";
+
+        led0: led_0 {
+            gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+            label = "Green LED 0";
+        };
+    };
+};
